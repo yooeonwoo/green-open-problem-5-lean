@@ -37,6 +37,8 @@ The proof is completely self-contained in two parts:
 
 open scoped MatrixGroups Matrix InnerProductSpace Pointwise
 
+attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
+
 namespace Green5GowersSL2
 
 /- ### Part 1: Elementary matrices and Frobenius lower bound for `SL(2, ZMod p)` -/
@@ -155,7 +157,8 @@ private lemma hom_eq_one_of_elemU_one {H : Type*} [Monoid H]
       rw [hval]
       exact neg_ne_zero.mpr ha
     have hM : M = elemL (1 : ZMod p) * N := by
-      simp only [N, ← mul_assoc, ← elemL_add, add_neg_cancel, elemL_zero, one_mul]
+      simp only [N, ← mul_assoc, ← elemL_add]
+      erw [add_neg_cancel, elemL_zero, one_mul]
     rw [hM, map_mul, hLall 1, hne N hNc, one_mul]
   · exact hne M hc
 
@@ -297,7 +300,8 @@ private theorem frobenius_sl2_dim_lower_bound
           refine Finset.sum_congr rfl fun k _ => ?_
           congr 1; ring
         rw [hrew, sum_zmodChar]
-        simp
+        have hneg : (-j = 0) ↔ (j = 0) := neg_eq_zero
+        simp only [hneg]
       rw [hsumj]
     simp_rw [hinner]
     simp [hpC]
@@ -453,8 +457,9 @@ private lemma card_sl2_le_cube (p : ℕ) [Fact p.Prime] :
       rw [hN, zero_mul, zero_sub] at hdetN
       have hb_ne : M.1 0 1 ≠ 0 := by
         intro hb0
-        rw [hb0, zero_mul, neg_zero] at hdetM
-        exact zero_ne_one hdetM
+        have hneg0 : -(0 : ZMod p) = 0 := neg_zero
+        rw [hb0, zero_mul] at hdetM
+        exact zero_ne_one (hneg0.symm.trans hdetM)
       have h10 : M.1 1 0 = N.1 1 0 := by
         apply mul_left_cancel₀ hb_ne
         rw [h01] at hdetM
