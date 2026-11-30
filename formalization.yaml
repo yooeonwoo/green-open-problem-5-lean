@@ -5,10 +5,12 @@ project:
   name: "Gowers's Quasirandom Group Bound for Product-Free Subsets of SL_2(F_p) (Green's Open Problem 5) in Lean 4"
   description: >-
     A complete, sorry-free Lean 4 / Mathlib formalization of W. T. Gowers's (2008) theorem that
-    every product-free subset S of SL_2(F_p) has cardinality at most C |SL_2(F_p)|^(8/9)
-    (proved with explicit constant C = 3), combining a self-contained Frobenius (1901) minimum
-    nontrivial representation dimension bound with Gowers's spectral mixing inequality. Matches
-    Green5.green_5.variants.gowers_sl_two from google-deepmind/formal-conjectures verbatim.
+    there exists a constant C > 0 such that every product-free subset S of SL_2(F_p) has
+    cardinality at most C |SL_2(F_p)|^(8/9). The compared Challenge declaration asserts this
+    existential bound (matching Green5.green_5.variants.gowers_sl_two from
+    google-deepmind/formal-conjectures verbatim); the internal proof supplies the witness C = 3
+    by combining a self-contained Frobenius (1901) minimum nontrivial representation dimension
+    bound with Gowers's spectral mixing inequality.
   authors:
     - name: "Eonwoo Yoo"
       github: "yooeonwoo"
@@ -58,8 +60,9 @@ related_formalizations:
 
 status:
   scope: >-
-    Proves Green5.green_5.variants.gowers_sl_two unconditionally with explicit constant C = 3
-    for all primes p without sorry, native_decide, or custom axioms.
+    Proves the existential bound Green5.green_5.variants.gowers_sl_two unconditionally for all
+    primes p without sorry, native_decide, or custom axioms (using C = 3 as an internal proof
+    witness).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -113,8 +116,9 @@ alignment:
       module: "Solution"
       status: "proved"
       note: >-
-        Exact type signature and declaration name of Green5.green_5.variants.gowers_sl_two;
-        proved with explicit constant C = 3 using only [propext, Classical.choice, Quot.sound].
+        Exact type signature and declaration name of Green5.green_5.variants.gowers_sl_two
+        (existential C > 0; proved internally with witness C = 3) using only
+        [propext, Classical.choice, Quot.sound].
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions

@@ -2,8 +2,10 @@
 
 A standalone, sorry-free Lean 4 (`v4.35.0-rc2` / Mathlib `v4.35.0-rc2`) formalization of **W. T. Gowers's (2008) theorem** on product-free subsets of $\mathrm{SL}_2(\mathbb{F}_p)$ (`Green5.green_5.variants.gowers_sl_two` from [`FormalConjectures/GreensOpenProblems/5.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/5.lean)):
 
-> There exists $C > 0$ (explicitly $C = 3$) such that for every prime $p$ and every product-free subset $S \subseteq \mathrm{SL}_2(\mathbb{F}_p)$,
+> There exists $C > 0$ such that for every prime $p$ and every product-free subset $S \subseteq \mathrm{SL}_2(\mathbb{F}_p)$,
 > $$|S| \le C \, |\mathrm{SL}_2(\mathbb{F}_p)|^{8/9}.$$
+
+The compared `Challenge` declaration asserts this existential statement; the internal proof establishes it with the explicit witness $C = 3$.
 
 ## Proof Overview
 
